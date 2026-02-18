@@ -1,35 +1,3 @@
-<script setup lang="ts">
-import { useVehicleStore } from '../stores/vehicleStore'
-import { computed, ref, watch } from 'vue'
-import { LMap, LTileLayer, LMarker, LPopup, LIcon } from '@vue-leaflet/vue-leaflet'
-import 'leaflet/dist/leaflet.css'
-
-import type { PointExpression } from 'leaflet'
-
-const store = useVehicleStore()
-const vehicles = computed(() => store.vehicles)
-const zoom = ref(13)
-const center = ref<PointExpression>([7.00866, 100.47469])
-
-watch(() => store.selectedVehicleId, (newId) => {
-  if (newId) {
-    const vehicle = vehicles.value.find(v => v.id === newId)
-    if (vehicle) {
-      center.value = [vehicle.location.lat, vehicle.location.lng]
-      zoom.value = 15
-    }
-  }
-})
-
-const getIconUrl = (status: string) => {
-  let color = 'blue'
-  if (status === 'online') color = 'green'
-  else if (status === 'offline') color = 'red'
-
-  return `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`
-}
-</script>
-
 <template>
   <v-card elevation="2" rounded="lg" class="fill-height overflow-hidden map-wrapper" style="z-index: 1;">
     <l-map ref="map" v-model:zoom="zoom" :center="center" :use-global-leaflet="false"
@@ -38,10 +6,10 @@ const getIconUrl = (status: string) => {
         name="OpenStreetMap"></l-tile-layer>
 
       <l-marker v-for="vehicle in vehicles" :key="vehicle.id" :lat-lng="[vehicle.location.lat, vehicle.location.lng]"
-        @click="store.selectedVehicleId = vehicle.id">
-        <l-icon :icon-url="getIconUrl(vehicle.status)"
-          :shadow-url="'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png'"
-          :icon-size="[25, 41]" :icon-anchor="[12, 41]" :popup-anchor="[1, -34]" :shadow-size="[41, 41]" />
+        :icon="getVehicleIcon(vehicle)"
+        @ready="onMarkerReady(vehicle.id, $event)"
+        @click="store.selectedVehicleId = vehicle.id"
+        @popupclose="if (store.selectedVehicleId === vehicle.id) store.selectedVehicleId = null">
 
         <l-popup>
           <div class="pa-1">
@@ -60,6 +28,62 @@ const getIconUrl = (status: string) => {
     </l-map>
   </v-card>
 </template>
+
+<script setup lang="ts">
+import { useVehicleStore } from '../stores/vehicleStore'
+import { computed, ref, watch } from 'vue'
+import { LMap, LTileLayer, LMarker, LPopup } from '@vue-leaflet/vue-leaflet'
+import 'leaflet/dist/leaflet.css'
+
+import type { PointExpression, Marker } from 'leaflet'
+
+const store = useVehicleStore()
+const vehicles = computed(() => store.vehicles)
+const zoom = ref(13)
+const center = ref<PointExpression>([7.00866, 100.47469])
+
+const markerRefs = ref<Record<string, Marker>>({})
+
+const onMarkerReady = (vehicleId: string, marker: Marker) => {
+  markerRefs.value[vehicleId] = marker
+}
+
+watch(() => store.selectedVehicleId, (newId) => {
+  if (newId) {
+    const vehicle = vehicles.value.find(v => v.id === newId)
+    if (vehicle) {
+      center.value = [vehicle.location.lat, vehicle.location.lng]
+      zoom.value = 15
+
+      // Small delay to ensure map animation/centering doesn't conflict with popup
+      setTimeout(() => {
+        const marker = markerRefs.value[newId]
+        if (marker) {
+          marker.openPopup()
+        }
+      }, 100)
+    }
+  }
+})
+
+import { createCustomIcon } from '../utils/mapUtils'
+
+interface Vehicle {
+  speed: number;
+  heading?: number;
+  id: string;
+  [key: string]: any;
+}
+
+const getVehicleIcon = (vehicle: Vehicle) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return createCustomIcon(
+    vehicle.speed,
+    vehicle.heading || 0,
+    store.selectedVehicleId === vehicle.id
+  ) as any
+}
+</script>
 
 <style scoped>
 .map-wrapper {

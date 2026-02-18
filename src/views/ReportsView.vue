@@ -3,9 +3,10 @@ import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useVehicleStore } from '@/stores/vehicleStore'
 import { useReportStore } from '@/stores/reportStore'
 import { computed, ref, onMounted, watch } from 'vue'
-import { LMap, LTileLayer, LMarker, LPopup, LPolyline, LIcon } from '@vue-leaflet/vue-leaflet'
+import { LMap, LTileLayer, LMarker, LPopup, LPolyline } from '@vue-leaflet/vue-leaflet'
 import 'leaflet/dist/leaflet.css'
 import type { PointExpression, LatLngExpression } from 'leaflet'
+import { createCustomIcon } from '@/utils/mapUtils'
 
 const vehicleStore = useVehicleStore()
 const reportStore = useReportStore()
@@ -45,12 +46,6 @@ onMounted(() => {
     }
 })
 
-const getIconUrl = (status: string) => {
-    let color = 'blue'
-    if (status === 'online') color = 'green'
-    else if (status === 'offline') color = 'red'
-    return `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`
-}
 
 const getStatusColor = (status: string) => {
     return status === 'online' ? 'success' : 'grey'
@@ -65,6 +60,10 @@ const getDriverName = computed(() => {
     return 'โชคชัย โชคดี'
 })
 
+const getMarkerIcon = (speed: number) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return createCustomIcon(speed) as any
+}
 </script>
 
 <template>
@@ -135,17 +134,15 @@ const getDriverName = computed(() => {
 
                         <l-polyline :lat-lngs="routePath" color="#1B2C4F" :weight="4" />
 
-                        <l-marker v-if="logs.length > 0" :lat-lng="[logs[0]!.lat, logs[0]!.lng]">
+                        <l-marker v-if="logs.length > 0" :lat-lng="[logs[0]!.lat, logs[0]!.lng]"
+                            :icon="getMarkerIcon(logs[0]!.speed)">
                             <l-popup>จุดสิ้นสุด (ล่าสุด)</l-popup>
-                            <l-icon :icon-url="getIconUrl('online')" :icon-size="[25, 41]" :icon-anchor="[12, 41]"
-                                :popup-anchor="[1, -34]" :shadow-size="[41, 41]" />
                         </l-marker>
 
                         <l-marker v-if="logs.length > 0"
-                            :lat-lng="[logs[logs.length - 1]!.lat, logs[logs.length - 1]!.lng]">
+                            :lat-lng="[logs[logs.length - 1]!.lat, logs[logs.length - 1]!.lng]"
+                            :icon="getMarkerIcon(0)">
                             <l-popup>จุดเริ่มต้น</l-popup>
-                            <l-icon :icon-url="getIconUrl('offline')" :icon-size="[25, 41]" :icon-anchor="[12, 41]"
-                                :popup-anchor="[1, -34]" :shadow-size="[41, 41]" />
                         </l-marker>
 
                     </l-map>

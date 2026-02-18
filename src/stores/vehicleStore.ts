@@ -15,6 +15,7 @@ export const useVehicleStore = defineStore('vehicle', () => {
       details: 'ไอดี : 190913-kf-1093434',
       location: { lat: 7.00866, lng: 100.47469 },
       speed: 89,
+      heading: 45,
     },
     {
       id: 'nn-8901',
@@ -28,6 +29,7 @@ export const useVehicleStore = defineStore('vehicle', () => {
       details: 'สถานะ : ภารกิจ',
       location: { lat: 7.02866, lng: 100.46469 },
       speed: 60,
+      heading: 120,
     },
     {
       id: 'vb-1201',
@@ -41,6 +43,7 @@ export const useVehicleStore = defineStore('vehicle', () => {
       details: 'สถานะ : ออฟไลน์',
       location: { lat: 6.99866, lng: 100.48469 },
       speed: 0,
+      heading: 0,
     },
     {
       id: 's-3010',
@@ -54,6 +57,7 @@ export const useVehicleStore = defineStore('vehicle', () => {
       details: 'สถานะ : ภารกิจ',
       location: { lat: 7.01866, lng: 100.49469 },
       speed: 45,
+      heading: 270,
     },
     {
       id: 'x-9999',
@@ -67,6 +71,7 @@ export const useVehicleStore = defineStore('vehicle', () => {
       details: 'สถานะ : ออฟไลน์',
       location: { lat: 7.05, lng: 100.43 },
       speed: 0,
+      heading: 0,
     },
   ])
 

@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 const drawer = ref(true)
+const icon = ref("../../public/image-assets/logo.svg")
 
 const menuItems = [
     { title: 'หน้าหลัก', icon: 'mdi-view-dashboard-outline', to: '/' },
@@ -15,15 +16,16 @@ const menuItems = [
     <v-layout class="fill-height">
         <v-navigation-drawer v-model="drawer" permanent color="#1B2C4F" class="sidebar-gradient text-white" width="260"
             elevation="2">
-            <div class="pa-4 d-flex align-center mb-4">
+            <div class="pa-4 d-flex align-center mb-1">
                 <v-avatar color="white" size="40" class="mr-3">
-                    <v-icon icon="mdi-shield-car" color="#1B2C4F" size="24"></v-icon>
+                    <v-img :src="icon" color="#1B2C4F" size="24"></v-img>
                 </v-avatar>
                 <div>
-                    <div class="text-subtitle-1 font-weight-bold" style="line-height: 1.2;">Vehicle Tracking</div>
-                    <div class="text-caption text-blue-lighten-3">ระบบติดตามยานพาหนะ</div>
+                    <div class="text-subtitle-1 font-weight-bold" style="line-height: 1.2;">ระบบติดตามยานพาหนะ</div>
+                    <div class="text-caption text-blue-lighten-3">ท่งเซียเซี่ยงตึ๊ง สงขลา</div>
                 </div>
             </div>
+            <hr class="border-white " style="border-color: rgba(255,255,255,0.3) ; opacity: 0.3;">
 
             <v-list class="pa-2">
                 <v-list-item v-for="(item, i) in menuItems" :key="i" :to="item.to" active-class="active-menu-item"
@@ -38,7 +40,7 @@ const menuItems = [
             <template v-slot:append>
                 <div class="pa-3">
                     <v-btn block to="/settings" variant="outlined" color="white"
-                        class="text-capitalize justify-start px-4" style="border-color: rgba(255,255,255,0.3);">
+                        class="text-capitalize justify-center px-4" style="border-color: rgba(255,255,255,0.3);">
                         <v-icon start icon="mdi-cog-outline" class="mr-2"></v-icon>
                         ตั้งค่าระบบ
                     </v-btn>
@@ -61,7 +63,7 @@ const menuItems = [
     background: rgba(255, 255, 255, 0.15) !important;
     color: white !important;
     font-weight: 600 !important;
-    border-left: 4px solid #4CAF50;
+    border-left: 4px solid #ffffff;
 }
 
 .v-navigation-drawer__content::-webkit-scrollbar {
