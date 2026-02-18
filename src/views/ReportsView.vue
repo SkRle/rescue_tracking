@@ -135,14 +135,14 @@ const getDriverName = computed(() => {
 
                         <l-polyline :lat-lngs="routePath" color="#1B2C4F" :weight="4" />
 
-                        <l-marker v-if="logs.length > 0" :lat-lng="[logs[0]?.lat, logs[0]?.lng]">
+                        <l-marker v-if="logs.length > 0" :lat-lng="[logs[0]!.lat, logs[0]!.lng]">
                             <l-popup>จุดสิ้นสุด (ล่าสุด)</l-popup>
                             <l-icon :icon-url="getIconUrl('online')" :icon-size="[25, 41]" :icon-anchor="[12, 41]"
                                 :popup-anchor="[1, -34]" :shadow-size="[41, 41]" />
                         </l-marker>
 
                         <l-marker v-if="logs.length > 0"
-                            :lat-lng="[logs[logs.length - 1]?.lat, logs[logs.length - 1]?.lng]">
+                            :lat-lng="[logs[logs.length - 1]!.lat, logs[logs.length - 1]!.lng]">
                             <l-popup>จุดเริ่มต้น</l-popup>
                             <l-icon :icon-url="getIconUrl('offline')" :icon-size="[25, 41]" :icon-anchor="[12, 41]"
                                 :popup-anchor="[1, -34]" :shadow-size="[41, 41]" />
