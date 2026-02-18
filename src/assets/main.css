@@ -1,0 +1,33 @@
+:root {
+  --font-family-base: 'Kanit', sans-serif;
+}
+
+html,
+body {
+  font-family: 'Kanit', sans-serif !important;
+}
+
+.v-application,
+.v-application .text-h1,
+.v-application .text-h2,
+.v-application .text-h3,
+.v-application .text-h4,
+.v-application .text-h5,
+.v-application .text-h6,
+.v-application .text-subtitle-1,
+.v-application .text-subtitle-2,
+.v-application .text-body-1,
+.v-application .text-body-2,
+.v-application .text-button,
+.v-application .text-caption,
+.v-application .text-overline,
+.v-btn,
+.v-card,
+.v-list-item-title,
+.v-list-item-subtitle,
+.v-input,
+.v-label,
+.v-chip,
+.v-tooltip {
+  font-family: 'Kanit', sans-serif !important;
+}
