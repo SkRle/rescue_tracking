@@ -1,15 +1,3 @@
-<script setup lang="ts">
-import { ref } from 'vue'
-import DefaultLayout from '@/layouts/DefaultLayout.vue'
-import VehicleMap from '@/components/VehicleMap.vue'
-import VehicleNavbar from '@/components/VehicleNavbar.vue'
-import VehicleSidebar from '@/components/VehicleSidebar.vue'
-
-const showNavbar = ref(true)
-const showRightSidebar = ref(true)
-</script>
-
-
 <template>
   <DefaultLayout>
     <v-layout class="fill-height">
@@ -22,7 +10,6 @@ const showRightSidebar = ref(true)
 
       <v-main class="fill-height bg-grey-lighten-4 pa-0">
         <div class="fill-height position-relative">
-          <!-- Show Stats (Navbar Open) -->
           <transition name="fade-transition">
             <v-hover v-if="!showNavbar">
               <template v-slot:default="{ isHovering, props }">
@@ -38,7 +25,6 @@ const showRightSidebar = ref(true)
             </v-hover>
           </transition>
 
-          <!-- Sidebar Toggle -->
           <v-hover v-slot="{ isHovering, props }">
             <v-card v-bind="props" position="absolute" :width="isHovering ? 32 : 24" height="64"
               :elevation="isHovering ? 6 : 3" color="white" class="d-flex align-center justify-center cursor-pointer"
@@ -55,3 +41,14 @@ const showRightSidebar = ref(true)
     </v-layout>
   </DefaultLayout>
 </template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import VehicleMap from '@/components/VehicleMap.vue'
+import VehicleNavbar from '@/components/VehicleNavbar.vue'
+import VehicleSidebar from '@/components/VehicleSidebar.vue'
+
+const showNavbar = ref(true)
+const showRightSidebar = ref(true)
+</script>

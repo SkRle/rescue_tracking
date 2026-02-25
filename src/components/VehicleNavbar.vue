@@ -15,7 +15,7 @@ const statItems = computed(() => [
         textColor: 'text-primary'
     },
     {
-        title: 'พร้อมใช้งาน',
+        title: 'ออนไลน์',
         subtitle: 'Active',
         value: stats.value.active,
         color: '#4CAF50',

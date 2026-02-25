@@ -111,7 +111,7 @@ const getTypeColor = (type: string) => {
 
                         <div class="d-flex gap-2 mx-4">
                             <v-chip filter variant="outlined" color="primary" class="px-4">ทั้งหมด</v-chip>
-                            <v-chip filter variant="outlined" color="grey" class="px-4">พร้อมใช้งาน</v-chip>
+                            <v-chip filter variant="outlined" color="grey" class="px-4">ออนไลน์</v-chip>
                             <v-chip filter variant="outlined" color="grey" class="px-4">ไม่พบสัญญาณ</v-chip>
                         </div>
 

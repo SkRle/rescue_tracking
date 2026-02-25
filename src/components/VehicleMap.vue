@@ -9,7 +9,7 @@
         :icon="getVehicleIcon(vehicle)"
         @ready="onMarkerReady(vehicle.id, $event)"
         @click="store.selectedVehicleId = vehicle.id"
-        @popupclose="if (store.selectedVehicleId === vehicle.id) store.selectedVehicleId = null">
+        @popupclose="onPopupClose(vehicle.id)">
 
         <l-popup>
           <div class="pa-1">
@@ -73,6 +73,12 @@ interface Vehicle {
   heading?: number;
   id: string;
   [key: string]: any;
+}
+
+const onPopupClose = (vehicleId: string) => {
+  if (store.selectedVehicleId === vehicleId) {
+    store.selectedVehicleId = null
+  }
 }
 
 const getVehicleIcon = (vehicle: Vehicle) => {
